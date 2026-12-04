@@ -21,7 +21,9 @@ HEIC = b'\x00\x00\x00\x18ftypheic\x00\x00\x00\x00mif1heic' + b'original-heic-byt
 class UploadTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
-        self.folder = Path(self.temp.name)
+        # Windows CI may return an 8.3 TEMP alias; match the resolved path
+        # used by the receiver when asserting viewer/folder callbacks.
+        self.folder = Path(self.temp.name).resolve()
         self.now = [0]
         self.app = create_app(self.folder, ttl_minutes=1, max_mb=.001, clock=lambda: self.now[0])
         self.app.config.update(TESTING=True, UPLOAD_URL='http://192.168.1.2:8001/example')
