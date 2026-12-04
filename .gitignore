@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+uploads/
+settings.json
+pairing.json
+background*.log
