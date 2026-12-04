@@ -1,0 +1,9 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>照片接收器｜電腦端</title><link rel="stylesheet" href="/static/style.css"><script src="/static/desktop.js" defer></script></head><body><main id="desktop" data-control-key="{{ control_key }}">
+<p class="eyebrow">PHONE PHOTO DROP · 電腦端</p><h1>把照片傳到電腦</h1><p>iPhone 與電腦連上同一個 Wi-Fi，再用相機掃描下方 QR Code。</p>
+<p id="receiver-status" role="status">讀取接收狀態中…</p><div class="actions"><button type="button" data-action="folder">開啟照片資料夾</button><button type="button" data-action="renew">產生新 QR Code</button><button type="button" data-action="stop">停止接收</button></div><p id="control-result" role="status"></p>
+<div id="connection"><img id="qr" class="qr" src="/qr.svg" alt="手機上傳網址的 QR Code"><a id="upload-url" class="url" href="{{ url }}">{{ url }}</a></div>
+<section><h2>手機主畫面入口（第一次設定用）</h2><p>掃描下方專用 QR Code，用 iPhone Safari 開啟，再按「分享 → 加入主畫面」，名稱設為「上傳照片至電腦」。之後點圖示即可使用，不需重掃上方短效 QR Code。</p><img class="qr" src="/home-qr.svg" alt="加入手機主畫面的固定入口 QR Code"><a class="url" href="{{ home_url }}">{{ home_url }}</a><p>此入口是長期配對連結，請勿分享。電腦程式須開著、兩台裝置須在同一 Wi-Fi；電腦 IP 改變時需重新設定圖示。</p></section>
+<dl><dt>接收有效至</dt><dd id="expires">{{ expires }}</dd><dt>儲存資料夾</dt><dd>{{ folder }}</dd><dt>每張上限</dt><dd>{{ max_mb }} MiB</dd></dl>
+<section id="gallery"><h2>已接收的照片</h2><p>本次執行期間的照片會自動出現在這裡。點縮圖查看大圖。</p><div id="photos" class="gallery"></div></section>
+<dialog id="viewer"><button id="close-viewer" type="button">關閉預覽</button><p id="viewer-name"></p><img id="large-photo" alt=""><a id="download-photo">下載原檔</a></dialog>
+<p class="notice">只在信任的私人網路使用。停止接收會拒絕新上傳，但保留相簿；產生新 QR Code 可重新接收，舊連結立即失效，請等手機傳完再更新。關閉終端機才會結束程式。相簿只限本機查看，HEIC 若無法顯示，可下載原檔或開啟資料夾。</p></main></body></html>
